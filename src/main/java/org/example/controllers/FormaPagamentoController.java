@@ -44,13 +44,15 @@ public class FormaPagamentoController {
     }
 
 
-    
+
     @PostMapping
     public ResponseEntity<FormaPagamento> criar(@RequestBody FormaPagamento formaPagamento) {
         FormaPagamento criado = formaPagamentoService.salvar(formaPagamento);
         return ResponseEntity.ok(criado); // Retorna o novo objeto criado
     }
 
+
+    
     @PutMapping("/{id}")
     public ResponseEntity<FormaPagamento> atualizar(@PathVariable Long id, @RequestBody FormaPagamento formaPagamentoAtualizado) {
         try {
