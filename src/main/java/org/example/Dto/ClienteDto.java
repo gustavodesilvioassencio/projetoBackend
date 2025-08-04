@@ -5,7 +5,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
-public class Dto {
+public class ClienteDto {
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -66,11 +67,11 @@ public class Dto {
     }
 
 
-    
+
     public void settelefone(String telefone) {
         this.telefone = telefone;
     }
-    public Dto (){
+    public ClienteDto (){
 
     }
 }
