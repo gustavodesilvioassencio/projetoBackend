@@ -6,6 +6,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 public class Dto {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "nome")
@@ -36,8 +37,22 @@ public class Dto {
         return cpf =cpf;
     }
 
-    public void setcpf(Long cpf){
+    public void setcpf(Long cpf1){
         this.cpf = cpf;
+    }
+    public String getrua() {
+        return rua =rua;
+    }
+
+    public void setrua(Long rua1){
+        this.rua = rua;
+    }
+    public String getcep() {
+        return cep =cep;
+    }
+
+    public void setcep(Long cep1){
+        this.cep = cep;
     }
     public String getnumero (){
         return  numero = numero;

@@ -14,7 +14,7 @@ public class ClienteService {
     @Autowired
     private ClienteRepository clienteRepository;
 
-    // Lista todos os clientes
+
     public List<Cliente> listarTodos() {
         return clienteRepository.findAll();
     }
