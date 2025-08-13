@@ -50,10 +50,4 @@ public class FormaPagamentoService {
         return formaPagamentoRepository.save(existente);
     }
 
-    public void deletar(Long id) {
-        if (!formaPagamentoRepository.existsById(id)) {
-            throw new RuntimeException("Forma de pagamento nao encontrada com ID: " + id);
-        }
-        formaPagamentoRepository.deleteById(id);
-    }
 }

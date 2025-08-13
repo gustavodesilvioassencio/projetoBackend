@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class UsuarioService {
@@ -48,11 +47,5 @@ public class UsuarioService {
         existente.setSenha(usuarioAtualizado.getSenha());
 
         return usuarioRepository.save(existente);
-    }
-    public void deletar(Long id) {
-        if (!usuarioRepository.existsById(id)) {
-            throw new RuntimeException("Usuário nao encontrado com ID: " + id);
-        }
-        usuarioRepository.deleteById(id);
     }
 }

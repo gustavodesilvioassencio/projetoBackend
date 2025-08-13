@@ -22,12 +22,9 @@ public class Cliente {
     @Column(name = "telefone", length = 20)
     private String telefone;
 
-    @Column(name = "endereco", length = 255)
+    @Column(name = "endereco")
     private String endereco;
 
-
-    public Cliente() {
-    }
 
     public Cliente(String nome, String email, String cpf, String telefone, String endereco) {
         this.nome = nome;

@@ -62,16 +62,9 @@ public class ClienteDto {
         this.numero = numero;
     }
 
-    public String gettelefone() {
-        return telefone;
-    }
-
-
-
     public void settelefone(String telefone) {
         this.telefone = telefone;
     }
-    public ClienteDto (){
+
 
     }
-}

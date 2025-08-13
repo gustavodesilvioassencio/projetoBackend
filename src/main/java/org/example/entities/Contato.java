@@ -26,30 +26,6 @@ public class Contato {
         this.id = id;
     }
 
-    public String gettelefone() {
-        return telefone;
-    }
-
-    public void settelefone(String telefone) {
-        this.telefone = telefone;
-    }
-
-    public String getcelular() {
-        return celular;
-    }
-
-    public void setcelular(String celular) {
-        this.celular = celular;
-    }
-
-    public String getemail() {
-        return email;
-    }
-
-    public void setemail(String email) {
-        this.email = email;
-    }
-
     public Contato() {
     }
 }

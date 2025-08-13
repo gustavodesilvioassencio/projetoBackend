@@ -12,7 +12,11 @@ import java.util.Optional;
 public class ClienteService {
 
     @Autowired
-    private ClienteRepository clienteRepository;
+    private final ClienteRepository clienteRepository;
+
+    public ClienteService(ClienteRepository clienteRepository) {
+        this.clienteRepository = clienteRepository;
+    }
 
 
     public List<Cliente> listarTodos() {
@@ -54,11 +58,5 @@ public class ClienteService {
         clienteExistente.setEndereco(novoCliente.getEndereco());
 
         return clienteRepository.save(clienteExistente);
-    }
-    public void deletar(Long id) {
-        if (!clienteRepository.existsById(id)) {
-            throw new RuntimeException("Nao existe cliente com o ID: " + id);
-        }
-        clienteRepository.deleteById(id);
     }
 }

@@ -51,13 +51,6 @@ public class FornecedorService {
     }
 
 
-    public void deletar(Long id) {
-        if (!fornecedorRepository.existsById(id)) {
-            throw new RuntimeException("Fornecedor não encontrado com ID: " + id);
-        }
-        fornecedorRepository.deleteById(id);
-    }
-
     public Fornecedor salvar(Fornecedor fornecedor) {
         return fornecedor;
     }

@@ -50,10 +50,4 @@ public class ProdutoService {
 
         return produtoRepository.save(existente);
     }
-    public void deletar(Long id) {
-        if (!produtoRepository.existsById(id)) {
-            throw new RuntimeException("Produto não encontrado com ID: " + id);
-        }
-        produtoRepository.deleteById(id);
-    }
 }

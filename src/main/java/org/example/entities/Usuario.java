@@ -8,7 +8,7 @@ public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    private Long id;
+    private final Long id;
 
     @Column(name = "nome", nullable = false, length = 100)
     private String nome;
@@ -19,10 +19,8 @@ public class Usuario {
     @Column(name = "senha", nullable = false, length = 100)
     private String senha;
 
-    public Usuario() {
-    }
-
-    public Usuario(String nome, String email, String senha) {
+    public Usuario(Long id, String nome, String email, String senha) {
+        this.id = id;
         this.nome = nome;
         this.email = email;
         this.senha = senha;

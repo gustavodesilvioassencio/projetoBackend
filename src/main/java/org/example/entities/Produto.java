@@ -25,9 +25,6 @@ public class Produto {
     @Column(name = "unidade_medida", nullable = false, length = 50)
     private String unidadeMedida;
 
-    public Produto() {
-    }
-
     public Produto(String sku, String categoria, String marca, String modelo, String unidadeMedida) {
         this.sku = sku;
         this.categoria = categoria;
@@ -79,5 +76,9 @@ public class Produto {
 
     public void setUnidadeMedida(String unidadeMedida) {
         this.unidadeMedida = unidadeMedida;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 }

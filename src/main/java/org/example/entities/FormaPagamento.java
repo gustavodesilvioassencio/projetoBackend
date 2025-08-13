@@ -3,7 +3,7 @@ package org.example.entities;
 import jakarta.persistence.*;
 
 @Entity
-public class FormaPagamento {
+public final class FormaPagamento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,9 +21,6 @@ public class FormaPagamento {
 
     @Column(name = "categoria", nullable = false, length = 50)
     private String categoria;
-
-    public FormaPagamento() {
-    }
 
     public FormaPagamento(String nome, String codigo, String tipo, String categoria) {
         this.nome = nome;
