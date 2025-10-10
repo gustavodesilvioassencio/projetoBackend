@@ -16,13 +16,18 @@ public class Usuario {
     @Column(name = "email", nullable = false, unique = true, length = 100)
     private String email;
 
+    @Column(name = "cpf", nullable = false, unique = true, length = 100)
+    private String cpf;
+
+
     @Column(name = "senha", nullable = false, length = 100)
     private String senha;
 
-    public Usuario(Long id, String nome, String email, String senha) {
+    public Usuario(Long id, String nome, String email,String cpf, String senha) {
         this.id = id;
         this.nome = nome;
         this.email = email;
+        this.cpf = cpf;
         this.senha = senha;
     }
 
@@ -45,6 +50,15 @@ public class Usuario {
     public void setEmail(String email) {
         this.email = email;
     }
+
+    public String getcpf() {
+        return cpf;
+    }
+
+    public void setcpf(String cpf) {
+        this.cpf = cpf;
+    }
+
 
     public String getSenha() {
         return senha;
