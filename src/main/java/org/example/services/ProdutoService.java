@@ -26,11 +26,6 @@ public class ProdutoService {
                 .orElseThrow(() -> new RuntimeException("Produto não encontrado com ID: " + id));
     }
 
-    public Produto buscarPorSku(String sku) {
-        return produtoRepository.findBySku(sku)
-                .orElseThrow(() -> new RuntimeException("Produto não encontrado com SKU: " + sku));
-    }
-
     public Produto salvar(Produto produto) {
         return produtoRepository.save(produto);
     }
@@ -42,11 +37,15 @@ public class ProdutoService {
             throw new RuntimeException("Produto não encontrado!");
         }
 
-        existente.setSku(produtoAtualizado.getSku());
-        existente.setCategoria(produtoAtualizado.getCategoria());
-        existente.setMarca(produtoAtualizado.getMarca());
-        existente.setModelo(produtoAtualizado.getModelo());
-        existente.setUnidadeMedida(produtoAtualizado.getUnidadeMedida());
+        existente.setUnidade(produtoAtualizado.getUnidade());
+        existente.setFerramenta(produtoAtualizado.getFerramenta());
+        existente.setMetros(produtoAtualizado.getMetros());
+        existente.setCentimetros(produtoAtualizado.getCentimetros());
+        existente.setLitro(produtoAtualizado.getLitro());
+        existente.setQuilograma(produtoAtualizado.getQuilograma());
+        existente.setGrama(produtoAtualizado.getGrama());
+        existente.setPacote(produtoAtualizado.getPacote());
+        existente.setRolo(produtoAtualizado.getRolo());
 
         return produtoRepository.save(existente);
     }

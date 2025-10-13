@@ -33,15 +33,8 @@ public class ProdutoController {
         }
     }
 
-    @GetMapping("/sku/{sku}")
-    public ResponseEntity<Produto> buscarPorSku(@PathVariable String sku) {
-        try {
-            Produto produto = produtoService.buscarPorSku(sku);
-            return ResponseEntity.ok(produto);
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
-    }
+
+    
 
     @PostMapping
     public ResponseEntity<Produto> criar(@RequestBody Produto produto) {
