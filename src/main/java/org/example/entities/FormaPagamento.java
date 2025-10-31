@@ -22,6 +22,9 @@ public final class FormaPagamento {
     @Column(name = "categoria", nullable = false, length = 50)
     private String categoria;
 
+    public FormaPagamento() {
+    }
+
     public FormaPagamento(String nome, String codigo, String tipo, String categoria) {
         this.nome = nome;
         this.codigo = codigo;

@@ -25,6 +25,8 @@ public class Cliente {
     @Column(name = "endereco")
     private String endereco;
 
+    public Cliente() {
+    }
 
     public Cliente(String nome, String email, String cpf, String telefone, String endereco) {
         this.nome = nome;

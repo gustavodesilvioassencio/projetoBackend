@@ -8,7 +8,7 @@ public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    private final Long id;
+    private Long id;
 
     @Column(name = "nome", nullable = false, length = 100)
     private String nome;
@@ -23,8 +23,10 @@ public class Usuario {
     @Column(name = "senha", nullable = false, length = 100)
     private String senha;
 
-    public Usuario(Long id, String nome, String email,String cpf, String senha) {
-        this.id = id;
+    public Usuario() {
+    }
+
+    public Usuario(String nome, String email, String cpf, String senha) {
         this.nome = nome;
         this.email = email;
         this.cpf = cpf;
@@ -51,11 +53,11 @@ public class Usuario {
         this.email = email;
     }
 
-    public String getcpf() {
+    public String getCpf() {
         return cpf;
     }
 
-    public void setcpf(String cpf) {
+    public void setCpf(String cpf) {
         this.cpf = cpf;
     }
 

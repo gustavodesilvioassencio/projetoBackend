@@ -36,6 +36,10 @@ public class Produto {
 
     @Column(name = "rolo", nullable = false, length = 100)
     private String rolo;
+
+    public Produto() {
+    }
+
     public Produto(String unidade, String ferramenta, String metros, String centimetros,
                    String litro, String quilograma, String grama, String pacote, String rolo) {
         this.unidade = unidade;

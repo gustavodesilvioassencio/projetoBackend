@@ -17,7 +17,7 @@ public class Fornecedor {
     private String nomeFantasia;
 
     @Column(name = "cnpj", nullable = false, unique = true, length = 20)
-    private final String cnpj;
+    private String cnpj;
 
     @Column(name = "inscricao_estadual", length = 50)
     private String inscricaoEstadual;
@@ -37,6 +37,9 @@ public class Fornecedor {
 
     @Column(name = "observacoes", length = 100)
     private String observacoes;
+
+    public Fornecedor() {
+    }
 
     public Fornecedor(String razaoSocial, String nomeFantasia, String cnpj, String inscricaoEstadual,
                       String nomeRepresentante, String condicoesPagamento, String prazoMedioEntrega,
@@ -66,6 +69,12 @@ public class Fornecedor {
     }
     public void setNomeFantasia(String nomeFantasia) {
         this.nomeFantasia = nomeFantasia;
+    }
+    public String getCnpj() {
+        return cnpj;
+    }
+    public void setCnpj(String cnpj) {
+        this.cnpj = cnpj;
     }
 
     public String getInscricaoEstadual() {
