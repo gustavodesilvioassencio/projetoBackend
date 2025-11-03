@@ -9,22 +9,16 @@ public final class FormaPagamento {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Long id;
-
     @Column(name = "nome", nullable = false, length = 100)
     private String nome;
-
-    @Column(name = "codigo", nullable = false, unique = true, length = 50)
+    @Column(name = "codigo", nullable = false, length = 50)
     private String codigo;
-
     @Column(name = "tipo", nullable = false, length = 50)
     private String tipo;
-
     @Column(name = "categoria", nullable = false, length = 50)
     private String categoria;
-
     public FormaPagamento() {
     }
-
     public FormaPagamento(String nome, String codigo, String tipo, String categoria) {
         this.nome = nome;
         this.codigo = codigo;
