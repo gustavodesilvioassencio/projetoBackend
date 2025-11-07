@@ -1,10 +1,13 @@
 package org.example.controllers;
 
+import jakarta.validation.Valid;
 import org.example.entities.FormaPagamento;
 import org.example.services.FormaPagamentoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 
 @CrossOrigin(origins = "*", allowedHeaders = "*")
@@ -20,53 +23,33 @@ public class FormaPagamentoController {
 
     @GetMapping
     public ResponseEntity<List<FormaPagamento>> listarTodos() {
-        List<FormaPagamento> formas = formaPagamentoService.listarTodos();
-        return ResponseEntity.ok(formas);
+        return ResponseEntity.ok(formaPagamentoService.listarTodos());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<FormaPagamento> buscarPorId(@PathVariable Long id) {
-        try {
-            FormaPagamento forma = formaPagamentoService.buscarPorId(id);
-            return ResponseEntity.ok(forma);
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
-    }
-
-    @GetMapping("/codigo/{codigo}")
-    public ResponseEntity<FormaPagamento> buscarPorCodigo(@PathVariable String codigo) {
-        try {
-            FormaPagamento forma = formaPagamentoService.buscarPorCodigo(codigo);
-            return ResponseEntity.ok(forma);
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<FormaPagamento> buscarPorId(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(formaPagamentoService.buscarPorId(id));
     }
 
     @PostMapping
-    public ResponseEntity<FormaPagamento> criar(@RequestBody FormaPagamento formaPagamento) {
-        FormaPagamento criado = formaPagamentoService.salvar(formaPagamento);
-        return ResponseEntity.ok(criado);
+    public ResponseEntity<FormaPagamento> criar(@Valid @RequestBody FormaPagamento formaPagamento) {
+        FormaPagamento criado = formaPagamentoService.criar(formaPagamento);
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(criado.getId())
+                .toUri();
+        return ResponseEntity.created(location).body(criado);
     }
-    
+
     @PutMapping("/{id}")
-    public ResponseEntity<FormaPagamento> atualizar(@PathVariable Long id, @RequestBody FormaPagamento formaPagamentoAtualizado) {
-        try {
-            FormaPagamento atualizado = formaPagamentoService.atualizar(id, formaPagamentoAtualizado);
-            return ResponseEntity.ok(atualizado);
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<FormaPagamento> atualizar(@PathVariable("id") Long id,
+                                                     @Valid @RequestBody FormaPagamento formaPagamentoAtualizado) {
+        return ResponseEntity.ok(formaPagamentoService.atualizar(id, formaPagamentoAtualizado));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
-        try {
-            formaPagamentoService.deletar(id);
-            return ResponseEntity.noContent().build();
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<Void> deletar(@PathVariable("id") Long id) {
+        formaPagamentoService.deletar(id);
+        return ResponseEntity.noContent().build();
     }
 }
