@@ -50,4 +50,9 @@ public class FormaPagamentoService {
         return formaPagamentoRepository.save(existente);
     }
 
+    public void deletar(Long id) {
+        FormaPagamento existente = buscarPorId(id);
+        formaPagamentoRepository.delete(existente);
+    }
+
 }
